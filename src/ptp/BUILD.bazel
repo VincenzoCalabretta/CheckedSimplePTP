@@ -1,0 +1,82 @@
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_cc//cc:cc_shared_library.bzl", "cc_shared_library")
+
+exports_files(glob([
+    "*.c",
+    "*.h",
+]))
+
+cc_library(
+    name = "wire",
+    srcs = ["ptp_wire.c"],
+    hdrs = ["ptp_wire.h"],
+    copts = [
+        "-ffreestanding",
+        "-fno-builtin",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "math",
+    srcs = ["ptp_math.c"],
+    hdrs = ["ptp_math.h"],
+    copts = [
+        "-ffreestanding",
+        "-fno-builtin",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [":wire"],
+)
+
+cc_library(
+    name = "servo",
+    srcs = ["ptp_servo.c"],
+    hdrs = ["ptp_servo.h"],
+    copts = [
+        "-ffreestanding",
+        "-fno-builtin",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "select",
+    srcs = ["ptp_select.c"],
+    hdrs = ["ptp_select.h"],
+    copts = [
+        "-ffreestanding",
+        "-fno-builtin",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [":wire"],
+)
+
+cc_library(
+    name = "node",
+    srcs = ["ptp_node.c"],
+    hdrs = ["ptp_node.h"],
+    copts = [
+        "-ffreestanding",
+        "-fno-builtin",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":math",
+        ":select",
+        ":servo",
+        ":wire",
+    ],
+)
+
+cc_shared_library(
+    name = "core",
+    deps = [
+        ":math",
+        ":node",
+        ":select",
+        ":servo",
+        ":wire",
+    ],
+    visibility = ["//visibility:public"],
+)

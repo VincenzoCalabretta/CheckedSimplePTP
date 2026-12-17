@@ -1,0 +1,19 @@
+build --repo_env=CC=clang
+build --action_env=CC=clang
+build --copt=-std=c17
+build --copt=-Wall
+build --copt=-Wextra
+build --copt=-Werror
+test --test_output=errors
+
+# Clang source-based coverage with MC/DC. Guest instrumentation is added in
+# the guest build rule using the same core options.
+build:coverage-mcdc --copt=-fprofile-instr-generate
+build:coverage-mcdc --copt=-fcoverage-mapping
+build:coverage-mcdc --copt=-fcoverage-compilation-dir=.
+build:coverage-mcdc --copt=-fdebug-compilation-dir=.
+build:coverage-mcdc --copt=-fcoverage-mcdc
+build:coverage-mcdc --copt=-Xclang
+build:coverage-mcdc --copt=-fmcdc-max-conditions=4
+build:coverage-mcdc --copt=-g
+build:coverage-mcdc --linkopt=-fprofile-instr-generate

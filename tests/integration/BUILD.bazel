@@ -1,0 +1,36 @@
+load("@rules_cc//cc:cc_test.bzl", "cc_test")
+
+cc_test(
+    name = "ring_sync_test",
+    srcs = ["ring_sync_test.c"],
+    data = ["//src/guest:guest"],
+    dynamic_deps = ["//src/manager:manager"],
+    env = {
+        "GUEST_ELF": "$(rootpath //src/guest:guest)",
+    },
+    deps = ["//src/manager:manager_lib"],
+)
+
+cc_test(
+    name = "ring_failover_test",
+    srcs = ["ring_failover_test.c"],
+    data = ["//src/guest:guest"],
+    dynamic_deps = ["//src/manager:manager"],
+    env = {
+        "GUEST_ELF": "$(rootpath //src/guest:guest)",
+    },
+    deps = ["//src/manager:manager_lib"],
+)
+
+# Same scenarios with the coverage-instrumented guest image. Set PTP_COV_DIR
+# to have the test write one raw profile per guest.
+cc_test(
+    name = "ring_failover_coverage_test",
+    srcs = ["ring_failover_test.c"],
+    data = ["//src/guest:guest_cov"],
+    dynamic_deps = ["//src/manager:manager"],
+    env = {
+        "GUEST_ELF": "$(rootpath //src/guest:guest_cov)",
+    },
+    deps = ["//src/manager:manager_lib"],
+)

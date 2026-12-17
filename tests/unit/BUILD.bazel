@@ -1,0 +1,56 @@
+load("@rules_cc//cc:cc_test.bzl", "cc_test")
+
+_CORE_LINK = ["//src/ptp:core"]
+
+cc_test(
+    name = "ptp_wire_test",
+    srcs = ["ptp_wire_test.c"],
+    dynamic_deps = _CORE_LINK,
+    deps = ["//src/ptp:wire"],
+)
+
+cc_test(
+    name = "ptp_math_test",
+    srcs = ["ptp_math_test.c"],
+    dynamic_deps = _CORE_LINK,
+    deps = ["//src/ptp:math"],
+)
+
+cc_test(
+    name = "ptp_servo_test",
+    srcs = ["ptp_servo_test.c"],
+    dynamic_deps = _CORE_LINK,
+    deps = ["//src/ptp:servo"],
+)
+
+cc_test(
+    name = "ptp_select_test",
+    srcs = ["ptp_select_test.c"],
+    dynamic_deps = _CORE_LINK,
+    deps = ["//src/ptp:select"],
+)
+
+cc_test(
+    name = "ptp_node_sim_test",
+    srcs = ["ptp_node_sim_test.c"],
+    dynamic_deps = _CORE_LINK,
+    deps = ["//src/ptp:node"],
+)
+
+cc_test(
+    name = "manager_unit_test",
+    srcs = ["manager_unit_test.c"],
+    data = ["//src/guest:guest"],
+    dynamic_deps = ["//src/manager:manager"],
+    env = {
+        "GUEST_ELF": "$(rootpath //src/guest:guest)",
+    },
+    deps = ["//src/manager:manager_lib"],
+)
+
+cc_test(
+    name = "ptp_node_edge_test",
+    srcs = ["ptp_node_edge_test.c"],
+    dynamic_deps = _CORE_LINK,
+    deps = ["//src/ptp:node"],
+)

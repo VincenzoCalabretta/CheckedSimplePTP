@@ -1,0 +1,28 @@
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_cc//cc:cc_test.bzl", "cc_test")
+
+cc_library(
+    name = "gate",
+    srcs = ["gate.c"],
+    hdrs = ["gate.h"],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "mcdc",
+    srcs = ["mcdc.c"],
+    deps = [":gate"],
+)
+
+cc_binary(
+    name = "coverage",
+    srcs = ["run_coverage.c"],
+    deps = [":gate"],
+)
+
+cc_test(
+    name = "gate_test",
+    srcs = ["gate_test.c"],
+    deps = [":gate"],
+)

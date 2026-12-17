@@ -1,0 +1,9 @@
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+
+exports_files(["boot.h"])
+
+cc_library(
+    name = "boot",
+    hdrs = ["boot.h"],
+    visibility = ["//visibility:public"],
+)

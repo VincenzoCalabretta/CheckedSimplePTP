@@ -1,0 +1,19 @@
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_cc//cc:cc_shared_library.bzl", "cc_shared_library")
+
+cc_library(
+    name = "manager_lib",
+    srcs = ["manager.c"],
+    hdrs = [
+        "manager.h",
+        "manager_internal.h",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/platform:boot"],
+)
+
+cc_shared_library(
+    name = "manager",
+    deps = [":manager_lib"],
+    visibility = ["//visibility:public"],
+)

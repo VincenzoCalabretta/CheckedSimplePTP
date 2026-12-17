@@ -1,0 +1,51 @@
+load("//tools/rules:guest.bzl", "guest_elf")
+
+_CORE_SRCS = [
+    "//src/ptp:ptp_math.c",
+    "//src/ptp:ptp_node.c",
+    "//src/ptp:ptp_select.c",
+    "//src/ptp:ptp_servo.c",
+    "//src/ptp:ptp_wire.c",
+]
+
+_CORE_HDRS = [
+    "//src/ptp:ptp_math.h",
+    "//src/ptp:ptp_node.h",
+    "//src/ptp:ptp_select.h",
+    "//src/ptp:ptp_servo.h",
+    "//src/ptp:ptp_wire.h",
+    "//src/platform:boot.h",
+]
+
+_COV_FLAGS = [
+    "-fprofile-instr-generate",
+    "-fcoverage-mapping",
+    "-fcoverage-compilation-dir=.",
+    "-fdebug-compilation-dir=.",
+    "-fcoverage-mcdc",
+    "-Xclang",
+    "-fmcdc-max-conditions=4",
+    "-DPTP_COVERAGE",
+]
+
+guest_elf(
+    name = "guest",
+    srcs = ["guest.c"] + _CORE_SRCS,
+    uninstrumented_srcs = ["guest_halt.c"],
+    hdrs = _CORE_HDRS,
+    linker_script = "guest.ld",
+    visibility = ["//visibility:public"],
+)
+
+guest_elf(
+    name = "guest_cov",
+    srcs = ["guest.c"] + _CORE_SRCS,
+    uninstrumented_srcs = [
+        "cov_runtime.c",
+        "guest_halt.c",
+    ],
+    hdrs = _CORE_HDRS,
+    linker_script = "guest.ld",
+    copts = _COV_FLAGS,
+    visibility = ["//visibility:public"],
+)
